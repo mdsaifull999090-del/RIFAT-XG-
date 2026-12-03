@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><title>BD PAY PRO | ইউজার প্যানেল</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#193452,transparent 38%),#080d1b;color:#f4f7ff;font-family:Arial,'Noto Sans Bengali',sans-serif;padding:18px}.wrap{max-width:720px;margin:22px auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#54e2d0,#8295ff);display:grid;place-items:center;color:#07131e;font-weight:900;font-size:23px}.brand b{letter-spacing:1.5px}.brand small{display:block;color:#9ba9c2;margin-top:4px}.card{background:linear-gradient(145deg,#14223a,#0e1729);border:1px solid #ffffff18;border-radius:23px;padding:23px;margin-bottom:16px;box-shadow:0 18px 55px #0004}h1{font-size:27px;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}p,.muted{color:#aab8d0;line-height:1.7;font-size:13px}.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.method{padding:14px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff08;color:white;font-weight:bold;cursor:pointer}.method.active{border-color:#54e2d0;background:#54e2d018}.pink{color:#ff78b4}.orange{color:#ffb16b}.label{display:block;margin:15px 0 7px;font-size:13px;color:#dbe5f6}.number{display:flex;align-items:center;justify-content:space-between;background:#080f20;border:1px solid #54e2d055;border-radius:13px;padding:13px;gap:8px}.number strong{font-size:18px;letter-spacing:1px}.copy{background:#54e2d0;color:#07131e;border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:pointer}.field{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff24;background:#080f20;color:white;font-size:15px;outline:none;margin:4px 0}.field:focus{border-color:#54e2d0}.guide{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:15px;margin-top:17px;font-size:13px;line-height:1.9;color:#cbd6e8}.submit{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#54e2d0,#91d9ed);font-weight:900;color:#07131e;margin-top:18px;cursor:pointer}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25;border-radius:11px;padding:11px 14px;cursor:pointer}.row{display:flex;gap:9px;flex-wrap:wrap}.msg{font-size:12px;color:#78e5b4;margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}.entry{border:1px solid #ffffff18;background:#ffffff07;border-radius:13px;padding:13px;margin:9px 0}.entry small{display:block;color:#aab8d0;margin-top:5px}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold}.pending{background:#f4d17d20;color:#f4d17d}.success{background:#38d99a20;color:#62e5ae}.rejected{background:#ff6b7820;color:#ff8791}.foot{text-align:center;color:#73829e;font-size:11px;line-height:1.7;margin:20px}
+</style></head><body><div class="wrap">
+<div class="brand"><div class="logo">B</div><div><b>BD PAY PRO</b><small>USER PAYMENT PORTAL</small></div></div>
+<section class="card" id="authCard"><h1>ইউজার প্যানেল অ্যাক্সেস</h1><p>প্যানেলে প্রবেশ করতে নির্ধারিত পাসওয়ার্ড লিখুন।</p>
+<label class="label" for="accessPassword">পাসওয়ার্ড</label><input class="field" id="accessPassword" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlockPanel()">
+<button class="submit" onclick="unlockPanel()">প্রবেশ করুন →</button><div class="msg" id="authMsg"></div></section>
+<section class="card hidden" id="paymentCard"><div class="row" style="justify-content:space-between;align-items:center"><div><h1>টাকা জমা দিন</h1><p>বিকাশ অথবা নগদ নির্বাচন করে পেমেন্ট করুন।</p></div><button class="secondary" onclick="logout()">লগআউট</button></div>
+<div class="methods"><button class="method active" id="bk" onclick="pick('bkash')"><span class="pink">● bKash</span><br><small>বিকাশ</small></button><button class="method" id="ng" onclick="pick('nagad')"><span class="orange">● Nagad</span><br><small>নগদ</small></button></div>
+<label class="label">১. এই নম্বরে টাকা পাঠান</label><div class="number"><strong id="num">01730866239</strong><button class="copy" onclick="copyNum()">নম্বর কপি</button></div>
+<label class="label" for="amount">২. কত টাকা পাঠিয়েছেন?</label><input class="field" id="amount" type="number" min="1" placeholder="যেমন: ৫০০">
+<label class="label" for="trx">৩. ট্রানজেকশন আইডি (TrxID)</label><input class="field" id="trx" maxlength="80" placeholder="SMS থেকে TrxID লিখুন">
+<div class="guide"><b>পেমেন্ট করার নিয়ম</b><br>১. বিকাশ অথবা নগদ অ্যাপ খুলুন।<br>২. উপরের নম্বরটি কপি করুন।<br>৩. নম্বরটিতে Send Money করে টাকা পাঠান।<br>৪. পেমেন্টের SMS থেকে TrxID কপি করুন।<br>৫. টাকার পরিমাণ ও TrxID লিখে সাবমিট করুন।<br>৬. যাচাই শেষে আপনার স্ট্যাটাস আপডেট হবে।</div>
+<button class="submit" onclick="submitReq()">পেমেন্ট রিকোয়েস্ট জমা দিন →</button><div id="payMsg" class="msg"></div>
+</section>
+<section class="card hidden" id="historyCard"><h2>আমার পেমেন্ট হিস্টোরি</h2><div id="history" class="muted">লোড হচ্ছে...</div></section>
+<div class="foot">© 2026 BD PAY PRO · SECURE USER PORTAL<br>পেমেন্ট যাচাই ছাড়া ব্যালেন্স যোগ হয় না।</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SETUP: replace these two placeholders with your Supabase Project URL and anon public key. */
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const PANEL_PASSWORD="FXSTONE FFH4X";
+const sb=(window.supabase&&SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_PUBLIC_KEY")?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const numbers={bkash:"01730866239",nagad:"01301909534"};let method="bkash",currentUser=null;
+function msg(id,t){document.getElementById(id).textContent=t}
+async function unlockPanel(){
+ const entered=document.getElementById("accessPassword").value;
+ if(entered!==PANEL_PASSWORD){msg("authMsg","ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।");return}
+ if(!sb){msg("authMsg","প্রথমে HTML ফাইলে Supabase Project URL ও anon public key বসান।");return}
+ msg("authMsg","প্রবেশ করা হচ্ছে...");
+ let sessionResult=await sb.auth.getSession();
+ if(sessionResult.error){msg("authMsg",sessionResult.error.message);return}
+ if(sessionResult.data.session){currentUser=sessionResult.data.session.user;await showLoggedIn();return}
+ const res=await sb.auth.signInAnonymously();
+ if(res.error){msg("authMsg","Supabase-এ Anonymous Sign-Ins চালু করুন। বিস্তারিত README ফাইলে আছে।");return}
+ currentUser=res.data.user;await showLoggedIn();
+}
+async function showLoggedIn(){document.getElementById("authCard").classList.add("hidden");document.getElementById("paymentCard").classList.remove("hidden");document.getElementById("historyCard").classList.remove("hidden");await loadHistory()}
+async function logout(){if(sb)await sb.auth.signOut();currentUser=null;document.getElementById("accessPassword").value="";msg("authMsg","");document.getElementById("authCard").classList.remove("hidden");document.getElementById("paymentCard").classList.add("hidden");document.getElementById("historyCard").classList.add("hidden")}
+function pick(m){method=m;document.getElementById("num").textContent=numbers[m];document.getElementById("bk").classList.toggle("active",m==="bkash");document.getElementById("ng").classList.toggle("active",m==="nagad")}
+async function copyNum(){try{await navigator.clipboard.writeText(numbers[method]);msg("payMsg","নম্বর কপি হয়েছে।")}catch(e){msg("payMsg","নম্বরটি হাতে কপি করুন।")}}
+async function submitReq(){if(!sb||!currentUser)return;let amount=Number(document.getElementById("amount").value),trx=document.getElementById("trx").value.trim();if(!Number.isFinite(amount)||amount<1||!trx){msg("payMsg","সঠিক টাকার পরিমাণ ও TrxID লিখুন।");return}let {error}=await sb.from("payment_requests").insert({user_id:currentUser.id,method,amount,trx_id:trx,status:"pending"});if(error){msg("payMsg",error.code==="23505"?"এই TrxID আগে জমা দেওয়া হয়েছে।":error.message);return}document.getElementById("amount").value="";document.getElementById("trx").value="";msg("payMsg","রিকোয়েস্ট অ্যাডমিন প্যানেলে পাঠানো হয়েছে। যাচাই শেষে স্ট্যাটাস আপডেট হবে।");await loadHistory()}
+async function loadHistory(){let {data,error}=await sb.from("payment_requests").select("id,method,amount,trx_id,status,created_at").order("created_at",{ascending:false});if(error){msg("history",error.message);return}document.getElementById("history").innerHTML=data.length?data.map(x=>`<div class="entry"><b>${x.method==="bkash"?"bKash":"Nagad"} · ৳${Number(x.amount).toLocaleString("bn-BD")}</b><small>TrxID: ${esc(x.trx_id)}</small><small>${new Date(x.created_at).toLocaleString("bn-BD")}</small><span class="pill ${x.status}">${x.status.toUpperCase()}</span></div>`).join(""):"এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+if(sb){sb.auth.onAuthStateChange((_e,session)=>{if(!session&&currentUser){currentUser=null;document.getElementById("authCard").classList.remove("hidden");document.getElementById("paymentCard").classList.add("hidden");document.getElementById("historyCard").classList.add("hidden")}})}
+</script></body></html>
